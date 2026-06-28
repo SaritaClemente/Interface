@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile UX Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Mobile UX Demo</h1>
+      <p>Diseño responsive e interacción móvil</p>
+    </div>
+
+    <button id="menuBtn" aria-label="Abrir menú">☰</button>
+  </header>
+
+  <nav id="menu">
+    <ul>
+      <li data-page="inicio" class="active">Inicio</li>
+      <li data-page="componentes">Componentes</li>
+      <li data-page="gestos">Gestos</li>
+      <li data-page="configuracion">Configuración</li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- INICIO -->
+    <section id="inicio" class="page active-page">
+      <section class="card">
+        <h2>Bienvenido</h2>
+        <p>
+          Esta aplicación demostrativa presenta principios fundamentales del diseño de interfaces móviles.
+          Su objetivo es adaptarse correctamente a distintos tamaños de pantalla y ofrecer una experiencia
+          intuitiva mediante patrones comunes de interacción táctil.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Características principales</h2>
+        <ul class="list">
+          <li>Diseño adaptable para móvil, tablet y escritorio.</li>
+          <li>Menú de navegación desplegable.</li>
+          <li>Botones grandes y fáciles de tocar.</li>
+          <li>Modo oscuro y opciones visuales.</li>
+          <li>Reconocimiento de gestos táctiles.</li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- COMPONENTES -->
+    <section id="componentes" class="page">
+      <section class="card">
+        <h2>Componentes de interfaz</h2>
+        <p>
+          Los componentes permiten que el usuario interactúe de manera clara con la aplicación.
+          En dispositivos móviles se recomienda usar botones visibles, tarjetas ordenadas y mensajes inmediatos.
+        </p>
+
+        <button class="btn" id="contadorBtn">Presionar botón</button>
+        <p id="contadorTexto">Has presionado el botón 0 veces.</p>
+      </section>
+
+      <section class="card">
+        <h2>Tarjeta interactiva</h2>
+        <p id="infoCard">
+          Esta tarjeta puede mostrar u ocultar información adicional.
+        </p>
+
+        <button class="btn secondary" id="toggleInfoBtn">Mostrar más información</button>
+
+        <div id="extraInfo" class="hidden info-box">
+          <p>
+            Una tarjeta permite organizar contenido de forma visual. Es útil para mostrar noticias,
+            productos, opciones de configuración o información importante.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Notificación visual</h2>
+        <p>
+          Las notificaciones ayudan a confirmar acciones realizadas por el usuario.
+        </p>
+
+        <button class="btn success" id="notifyBtn">Mostrar notificación</button>
+      </section>
+    </section>
+
+    <!-- GESTOS -->
+    <section id="gestos" class="page">
+      <section class="card">
+        <h2>Prueba de Gestos</h2>
+        <p>
+          Interactúa con el área inferior usando acciones comunes en pantallas táctiles.
+        </p>
+
+        <div id="touchArea">
+          Toca, mantén presionado o desliza aquí
+        </div>
+
+        <p id="resultado" class="result">Esperando interacción...</p>
+      </section>
+
+      <section class="card">
+        <h2>Gestos reconocidos</h2>
+        <ul class="list">
+          <li><strong>Tap:</strong> toque rápido.</li>
+          <li><strong>Doble tap:</strong> dos toques seguidos.</li>
+          <li><strong>Pulsación larga:</strong> mantener presionado.</li>
+          <li><strong>Swipe:</strong> deslizar hacia la izquierda o derecha.</li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- CONFIGURACIÓN -->
+    <section id="configuracion" class="page">
+      <section class="card">
+        <h2>Modo Oscuro</h2>
+        <p>
+          Permite cambiar la apariencia visual para mejorar la comodidad del usuario.
+        </p>
+
+        <button id="themeBtn" class="btn">Cambiar Tema</button>
+      </section>
+
+      <section class="card">
+        <h2>Tamaño de texto</h2>
+        <p>
+          Esta opción mejora la accesibilidad para usuarios que necesitan una lectura más cómoda.
+        </p>
+
+        <button class="btn secondary" id="fontBtn">Aumentar texto</button>
+      </section>
+
+      <section class="card">
+        <h2>Contraste</h2>
+        <p>
+          El alto contraste ayuda a mejorar la visibilidad de los elementos principales.
+        </p>
+
+        <button class="btn warning" id="contrastBtn">Activar alto contraste</button>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- Botón flotante -->
+  <button id="fab" aria-label="Abrir acciones rápidas">+</button>
+
+  <!-- Panel de acciones rápidas -->
+  <div id="quickPanel" class="quick-panel hidden">
+    <h3>Acciones rápidas</h3>
+    <button id="goInicio">Ir a Inicio</button>
+    <button id="goGestos">Probar Gestos</button>
+    <button id="closePanel">Cerrar</button>
+  </div>
+
+  <!-- Notificación -->
+  <div id="toast" class="toast hidden">
+    Acción realizada correctamente.
+  </div>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
